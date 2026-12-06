@@ -106,6 +106,11 @@ NISDE_project/
 | L14 | `<à vérifier en relisant la lecture>` |
 | Séries | Réutiliser les idées des codes Matlab (séries 7, 8, 10, 11 : études de convergence, couplage de trajectoires) → à porter en Python |
 
+Side notes:
+Technical similarities
+- Burkholder-Davis-Gundi inequality in proofs of theorem 2.7 and lemma 2.13
+- Lamperti transformation to get a constant diffusion coefficient is similar to what was done in Ornstein-Uhlenbeck and Geometric Brownian Motion examples of L05. Also similar to L09 exercise session, that also have definition in a domaine. 
+
 ### Discussion critique (points forts pour l'oral)
 1. **L'expérience du paper est hors du cadre de son théorème** : avec κ=2, θ=0.125, σ=0.5 → `4κθ/(3σ²) = 4/3 < 2`, donc la Prop. 3.1 (qui demande `2 ≤ p < 4κθ/(3σ²)`) ne s'applique pas. L'ordre 1 observé suggère que les hypothèses sont trop fortes (les auteurs le reconnaissent).
 2. **Ce qui est mesuré ≠ ce qui est prouvé** : erreur quadratique en T seulement vs erreur `max_k` en `L^p` ; erreur sur `x` vs sur `y`.
