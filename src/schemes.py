@@ -20,8 +20,11 @@ def f(x, kappa, theta_nu) :
 
 
 
-def solve_CIR(M, N, T, Dt, L_Dt, x0, kappa, sigma, theta_nu) :
+def solve_CIR(M, N, T, Dt, L_Dt, x0, kappa, sigma, theta_nu, seed) :
     """Solve CIR equation using Lamperti transformation and Backward Euler Maruyama scheme"""
+
+    #Fix seed
+    np.random.seed(seed)
 
     #Solution
     print("Compute solution")
@@ -73,14 +76,14 @@ def error_analysis(L_Dt, L_errors) :
 
     #Linear regression
     q, C = np.polyfit(np.log(L_Dt), np.log(L_errors), 1)
-    residuals = np.mean(np.sum(np.abs(np.log(L_errors) - (q*np.log(L_Dt)+C))**2))
+    residuals = np.sqrt(np.sum(np.abs(np.log(L_errors) - (q*np.log(L_Dt)+C))**2))
     print(residuals)
     print(f"Intercept: C={C}")
     print(f"Slope: q={q}")
 
     #Display errors
     plt.plot(L_Dt, L_errors, label="CIR error")
-    plt.plot(L_Dt, L_Dt**2, label="Reference")
+    plt.plot(L_Dt, np.exp(-3) * L_Dt**2, label="Reference")
 
     #Display parameters
     plt.title(f"Errors vs sqrt(dt). Intercept={C:.4f}, slope={q:.4f}, residuals={residuals:.4f}")

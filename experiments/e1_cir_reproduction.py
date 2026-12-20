@@ -13,9 +13,8 @@ sys.path.append(str(ROOT_DIR))
 # Import function
 from src.schemes import solve_CIR, error_analysis
 
-#Initial value
-y0 = 0.125
-x0 = np.sqrt(y0)
+#Seed
+SEED = 42
 
 #Time configuration
 T = 1
@@ -29,11 +28,15 @@ kappa = 2
 sigma = 0.5
 theta_nu = theta - sigma**2 / (4 * kappa)
 
+#Initial value
+y0 = theta
+x0 = np.sqrt(y0)
+
 #Experiment configuration
 M = 1000
 
 #Launch experiment
-L_errors = np.array(solve_CIR(M, N, T, Dt, L_Dt, x0, kappa, sigma, theta_nu))
+L_errors = np.array(solve_CIR(M, N, T, Dt, L_Dt, x0, kappa, sigma, theta_nu, SEED))
 
 #Error analysis
 error_analysis(L_Dt, L_errors)
