@@ -35,7 +35,7 @@ def solve_CIR(M, N, T, Dt, L_Dt, x0, kappa, sigma, theta_nu) :
 
     #Filling loop
     for i in range(N) :
-        X_sol[:, i+1] = 1/(2 + kappa * Dt) * (X_sol[:, i] + 1/2 * sigma * BM[:, i] + np.sqrt((X_sol[:, i] + 1/2 * sigma * BM[:, i])**2 + kappa * theta_nu * Dt))
+        X_sol[:, i+1] = 1/(2 + kappa * Dt) * (X_sol[:, i] + 1/2 * sigma * BM[:, i] + np.sqrt((X_sol[:, i] + 1/2 * sigma * BM[:, i])**2 + (2 + kappa * Dt) * (kappa * theta_nu * Dt)))
 
 
     #L2 errors
@@ -60,7 +60,7 @@ def solve_CIR(M, N, T, Dt, L_Dt, x0, kappa, sigma, theta_nu) :
 
         #Filling loop
         for i in range(N_sim) :
-            X_sim[:, i+1] = 1/(2 + kappa * dt) * (X_sim[:, i] + 1/2 * sigma * BM_sim[:, i] + np.sqrt((X_sim[:, i] + 1/2 * sigma * BM_sim[:, i])**2 + kappa * theta_nu * dt))
+            X_sim[:, i+1] = 1/(2 + kappa * dt) * (X_sim[:, i] + 1/2 * sigma * BM_sim[:, i] + np.sqrt((X_sim[:, i] + 1/2 * sigma * BM_sim[:, i])**2 + (2 + kappa * dt) * (kappa * theta_nu * dt)))
 
         L_errors.append(np.mean(np.abs(X_sim[:, -1] - X_sol[:, -1])**2))
 

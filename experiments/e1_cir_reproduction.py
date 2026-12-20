@@ -14,7 +14,7 @@ sys.path.append(str(ROOT_DIR))
 from src.schemes import solve_CIR, error_analysis
 
 #Initial value
-y0 = 1
+y0 = 0.125
 x0 = np.sqrt(y0)
 
 #Time configuration
